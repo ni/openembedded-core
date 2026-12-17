@@ -27,7 +27,7 @@ inherit update-rc.d systemd
 do_install () {
 	oe_runmake install DESTDIR="${D}" \
 			PREFIX="${exec_prefix}" \
-			UNITDIR="${systemd_unitdir}"
+			UNITDIR="${systemd_system_unitdir}"
 
 	install -d ${D}${sysconfdir}/init.d
 	install -m 0755 ${UNPACKDIR}/init-jitterentropy-rngd ${D}${sysconfdir}/init.d/jitterentropy-rngd
